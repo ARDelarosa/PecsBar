@@ -21,6 +21,12 @@ Rails.application.routes.draw do
         patch :toggle
       end
     end
+
+    resources :gallery_images, except: [:show] do
+      member do
+        patch :toggle
+      end
+    end
     
   end
 end

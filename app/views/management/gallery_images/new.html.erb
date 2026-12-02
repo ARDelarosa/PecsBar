@@ -1,0 +1,125 @@
+<div class="min-h-screen bg-pecs-black px-4 py-12 text-white sm:px-8">
+  <div class="mx-auto max-w-3xl">
+
+    <!-- Header -->
+    <div class="mb-8">
+      <%= link_to management_gallery_images_path,
+          class: "text-sm font-bold text-pecs-green hover:underline" do %>
+        ← Back to Gallery
+      <% end %>
+
+      <h1 class="mt-4 text-3xl font-black sm:text-4xl">
+        Upload <span class="text-pecs-green">Gallery Image</span>
+      </h1>
+
+      <p class="mt-2 text-pecs-light-gray">
+        Add a new photo to the Pecs Bar gallery.
+      </p>
+    </div>
+
+    <!-- Form -->
+    <div class="rounded-2xl border border-pecs-green/30 bg-pecs-gray p-6 sm:p-8">
+
+      <%= form_with model: @gallery_image,
+          url: management_gallery_images_path,
+          class: "space-y-6" do |form| %>
+
+        <!-- Validation Errors -->
+        <% if @gallery_image.errors.any? %>
+          <div class="rounded-lg border border-red-500/40 bg-red-500/10 p-4 text-red-400">
+            <h2 class="font-bold">
+              Please correct the following:
+            </h2>
+
+            <ul class="mt-2 list-inside list-disc">
+              <% @gallery_image.errors.full_messages.each do |message| %>
+                <li><%= message %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <!-- Image Upload -->
+        <div>
+          <%= form.label :image,
+              "Choose Photo",
+              class: "mb-2 block font-bold text-white" %>
+
+          <%= form.file_field :image,
+              accept: "image/*",
+              class: "block w-full rounded-lg border border-white/10 bg-pecs-black p-3 text-pecs-light-gray file:mr-4 file:rounded-lg file:border-0 file:bg-pecs-green file:px-4 file:py-2 file:font-bold file:text-pecs-black hover:file:opacity-80" %>
+
+          <p class="mt-2 text-sm text-pecs-light-gray">
+            Select a photo from your computer.
+          </p>
+        </div>
+
+        <!-- Title -->
+        <div>
+          <%= form.label :title,
+              class: "mb-2 block font-bold text-white" %>
+
+          <%= form.text_field :title,
+              placeholder: "Example: Pecs Bar Patio",
+              class: "w-full rounded-lg border border-white/10 bg-pecs-black px-4 py-3 text-white placeholder:text-gray-500 focus:border-pecs-green focus:outline-none" %>
+        </div>
+
+        <!-- Description -->
+        <div>
+          <%= form.label :description,
+              class: "mb-2 block font-bold text-white" %>
+
+          <%= form.text_area :description,
+              rows: 4,
+              placeholder: "Add a caption or description...",
+              class: "w-full rounded-lg border border-white/10 bg-pecs-black px-4 py-3 text-white placeholder:text-gray-500 focus:border-pecs-green focus:outline-none" %>
+        </div>
+
+        <!-- Display Order -->
+        <div>
+          <%= form.label :display_order,
+              "Display Order",
+              class: "mb-2 block font-bold text-white" %>
+
+          <%= form.number_field :display_order,
+              min: 0,
+              class: "w-full rounded-lg border border-white/10 bg-pecs-black px-4 py-3 text-white focus:border-pecs-green focus:outline-none" %>
+
+          <p class="mt-2 text-sm text-pecs-light-gray">
+            Lower numbers appear earlier in the gallery.
+          </p>
+        </div>
+
+        <!-- Active -->
+        <div class="rounded-lg border border-white/10 bg-pecs-black p-4">
+          <div class="flex items-center gap-3">
+            <%= form.check_box :active,
+                class: "h-5 w-5 accent-pecs-green" %>
+
+            <%= form.label :active,
+                "Display this photo publicly",
+                class: "font-bold text-white" %>
+          </div>
+
+          <p class="mt-2 text-sm text-pecs-light-gray">
+            Uncheck this box to save the photo without displaying it publicly.
+          </p>
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex flex-col gap-3 pt-4 sm:flex-row">
+
+          <%= form.submit "Upload Photo",
+              class: "cursor-pointer rounded-full bg-pecs-green px-8 py-3 font-black text-pecs-black transition hover:opacity-80" %>
+
+          <%= link_to "Cancel",
+              management_gallery_images_path,
+              class: "rounded-full border border-white/20 px-8 py-3 text-center font-bold text-white transition hover:bg-white/10" %>
+
+        </div>
+
+      <% end %>
+
+    </div>
+  </div>
+</div>

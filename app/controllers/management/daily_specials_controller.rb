@@ -35,10 +35,12 @@ module Management
     end
 
     def toggle
-      @daily_special.update(active: !@daily_special.active?)
+       @daily_special.update(active: !@daily_special.active?)
+
+      status = @daily_special.active? ? "activated" : "deactivated"
 
       redirect_to management_daily_specials_path,
-                  notice: "Daily special status updated."
+                  notice: "#{@daily_special.title} has been #{status}."
     end
 
     private

@@ -24,6 +24,21 @@
   </head>
 
   <body>
+    <% if notice.present? %>
+      <div class="mx-auto mt-4 max-w-6xl rounded-lg border px-6 py-4 text-center font-bold
+          <%= notice.include?("activated") && !notice.include?("deactivated") ?
+            "border-pecs-green/40 bg-pecs-green/10 text-pecs-green" :
+            "border-red-500/40 bg-red-500/10 text-red-400" %>">
+        <%= notice %>
+      </div>
+    <% end %>
+
+    <% if alert.present? %>
+      <div class="mx-auto mt-4 max-w-6xl rounded-lg border border-red-500/40 bg-red-500/10 px-6 py-4 text-center font-bold text-red-400">
+        <%= alert %>
+      </div>
+    <% end %>
+
     <main class="container mx-auto mt-28 px-5 flex">
       <%= yield %>
     </main>

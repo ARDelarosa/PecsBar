@@ -72,9 +72,21 @@
                     <% end %>
                   </td>
                   <td class="px-6 py-5 text-right">
-                    <%= link_to "Edit", edit_management_daily_special_path(special),
-                        class: "rounded-full border border-pecs-green/40 px-4 py-2 text-sm font-bold text-pecs-green transition hover:bg-pecs-green hover:text-pecs-black" %>
-                  </td>
+                    <div class="flex items-center justify-end gap-3">
+
+                      <%= link_to "Edit", edit_management_daily_special_path(special),
+                          class: "rounded-full border border-pecs-green/40 px-4 py-2 text-sm font-bold text-pecs-green transition hover:bg-pecs-green hover:text-pecs-black" %>
+
+                      <%= button_to(
+                          special.active? ? "Deactivate" : "Activate",
+                          toggle_management_daily_special_path(special),
+                          method: :patch,
+                          class: special.active? ?
+                            "rounded-full bg-red-600 px-4 py-2 text-sm font-bold text-white transition hover:bg-red-700" :
+                            "rounded-full bg-pecs-green px-4 py-2 text-sm font-bold text-pecs-black transition hover:opacity-80"
+                      ) %>
+
+                    </div>
                 </tr>
               <% end %>
             </tbody>

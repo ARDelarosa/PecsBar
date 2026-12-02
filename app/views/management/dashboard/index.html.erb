@@ -88,22 +88,26 @@
 
       <% end %>
 
-      <%# Gallery card - coming later %>
-      <div class="rounded-2xl border border-white/10 bg-pecs-gray p-6 opacity-80">
-        <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-white/5 text-2xl">
-          📸
+      <%# Gallery card %>
+      <%= link_to management_gallery_images_path,
+          class: "group block rounded-2xl border border-pecs-green/20 bg-pecs-gray p-6 transition hover:border-pecs-green hover:bg-pecs-gray/80" do %>
+
+        <div class="flex items-center justify-between">
+          <span class="text-3xl">📸</span>
+          <span class="text-pecs-green transition group-hover:translate-x-1">→</span>
         </div>
 
-        <h3 class="text-xl font-extrabold">Gallery</h3>
+        <h2 class="mt-5 text-xl font-black">Gallery</h2>
 
-        <p class="mt-3 text-sm leading-6 text-pecs-light-gray">
-          Organize photos of events, the bar, the patio, and the community.
+        <p class="mt-2 text-sm text-pecs-light-gray">
+          Upload, organize, edit, and manage photos of Pecs Bar, events, the patio, and the community.
         </p>
 
-        <p class="mt-6 text-sm font-bold text-pecs-green">
-          Coming soon
+        <p class="mt-4 text-sm font-bold text-pecs-green">
+          Manage Gallery →
         </p>
-      </div>
+
+      <% end %>
 
     </section>
 
